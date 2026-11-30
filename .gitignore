@@ -1,0 +1,127 @@
+# ============================================
+# DEPENDENCIES
+# ============================================
+node_modules/
+node_modules
+/.pnp
+.pnp.js
+
+# ============================================
+# ENVIRONMENT VARIABLES
+# ============================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# But keep example files
+!.env.example
+
+# ============================================
+# BUILD OUTPUT
+# ============================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+
+# ============================================
+# UPLOADS (User files - do not commit)
+# ============================================
+Backend/uploads/
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# ============================================
+# LOGS
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# OS FILES
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================
+# IDE / EDITOR
+# ============================================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ============================================
+# TESTING
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.nyc_output/
+
+# ============================================
+# MISC
+# ============================================
+.temp/
+.tmp/
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# MONGO / DATABASE
+# ============================================
+data/
+dump/
+*.bson
+
+# ============================================
+# VERCEL / NETLIFY / RENDER
+# ============================================
+.vercel
+.netlify
+
+# ============================================
+# OPTIONAL: ESLint / Prettier cache
+# ============================================
+.eslintcache
+.prettiercache
+
+# ============================================
+# YARN / PNPM
+# ============================================
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnpm-debug.log

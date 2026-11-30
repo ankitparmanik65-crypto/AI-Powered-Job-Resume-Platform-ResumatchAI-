@@ -1,0 +1,299 @@
+/* ============ AUTH CONTAINER - Full Page ============ */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  padding: 1rem;
+  width: 100%;
+}
+
+/* ✅ No card box - form directly on page */
+.auth-card {
+  background: transparent;    /* ✅ No background */
+  padding: 0;                 /* ✅ No padding */
+  border-radius: 0;
+  box-shadow: none;           /* ✅ No shadow */
+  border: none;               /* ✅ No border */
+  max-width: 460px;
+  width: 100%;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card h2 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.auth-card > p {
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ============ ERROR MESSAGE ============ */
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-left: 4px solid var(--error);
+  color: var(--error);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: shake 0.4s ease;
+}
+
+[data-theme="dark"] .auth-error {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
+.error-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ============ FORM ============ */
+.auth-card .form-group {
+  margin-bottom: 1rem;
+}
+
+.auth-card .form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.auth-card .form-group input,
+.auth-card .form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--border-input);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.auth-card .form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-card .form-group input:focus,
+.auth-card .form-group select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-light);
+  background: var(--bg-input);
+}
+
+/* ============ BUTTON ============ */
+.auth-card .btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4fc3f7, #0288d1);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 14px rgba(79, 195, 247, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* ✅ Hover par kuch change nahi hoga */
+.auth-card .btn-primary:hover {
+  background: linear-gradient(135deg, #4fc3f7, #0288d1);
+  color: white;
+  transform: none;
+  box-shadow: 0 4px 14px rgba(79, 195, 247, 0.3);
+}
+
+.auth-card .btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============ AUTH LINK ============ */
+.auth-link {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 0.88rem;
+}
+
+.auth-link a {
+  color: var(--accent-primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.auth-link a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* ============ DARK MODE OVERRIDES ============ */
+[data-theme="dark"] .auth-card h2 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .auth-card > p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .auth-card .form-group label {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .auth-card .form-group input,
+[data-theme="dark"] .auth-card .form-group select {
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .auth-card .form-group input::placeholder {
+  color: #64748b;
+}
+
+[data-theme="dark"] .auth-card .form-group input:focus,
+[data-theme="dark"] .auth-card .form-group select:focus {
+  border-color: #4fc3f7;
+  box-shadow: 0 0 0 4px rgba(79, 195, 247, 0.15);
+}
+
+[data-theme="dark"] .auth-link {
+  color: #94a3b8;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 576px) {
+  .auth-container {
+    min-height: calc(100vh - 60px);
+    padding: 0.75rem;
+  }
+
+  .auth-card {
+    max-width: 100%;
+  }
+
+  .auth-card h2 {
+    font-size: 1.6rem;
+  }
+
+  .auth-card > p {
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .auth-card .form-group input,
+  .auth-card .form-group select {
+    padding: 0.75rem 0.9rem;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* ============ SHORT SCREEN HEIGHT (< 750px) ============ */
+@media (max-height: 750px) {
+  .auth-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .auth-card > p {
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .auth-card .form-group {
+    margin-bottom: 0.85rem;
+  }
+
+  .auth-card .form-group label {
+    font-size: 0.83rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .auth-card .form-group input,
+  .auth-card .form-group select {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .auth-card .btn-primary {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .auth-link {
+    margin-top: 1rem;
+    font-size: 0.83rem;
+  }
+}
+
+/* ============ VERY SHORT SCREEN (< 650px) ============ */
+@media (max-height: 650px) {
+  .auth-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .auth-card > p {
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+  }
+
+  .auth-card .form-group {
+    margin-bottom: 0.7rem;
+  }
+
+  .auth-card .form-group input,
+  .auth-card .form-group select {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .auth-card .btn-primary {
+    padding: 0.65rem;
+  }
+
+  .auth-link {
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+  }
+}
