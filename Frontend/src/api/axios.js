@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// Vercel (Production) par ye Render ka URL use karega, Local par localhost
+const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: baseURL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
