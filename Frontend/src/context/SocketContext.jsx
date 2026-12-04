@@ -25,7 +25,13 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    const newSocket = io('http://localhost:5000', {
+    // 🔥 FIX: Environment variable use karein, aur '/api' hata dein
+    // Kyunki Socket.IO base URL par connect hota hai, '/api' par nahi.
+    const socketURL = import.meta.env.VITE_API_URL 
+      ? import.meta.env.VITE_API_URL.replace('/api', '') 
+      : 'http://localhost:5000';
+
+    const newSocket = io(socketURL, {
       withCredentials: true,
       transports: ['websocket', 'polling']
     });

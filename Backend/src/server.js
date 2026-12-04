@@ -17,7 +17,6 @@ dotenv.config({ path: path.join(__dirname, '../.env') });
 console.log('📦 MONGO_URI:', process.env.MONGO_URI ? '✅ Present' : '❌ Missing');
 console.log('📦 JWT_SECRET:', process.env.JWT_SECRET ? '✅ Present' : '❌ Missing');
 
-
 connectDB();
 
 const app = express();
@@ -28,7 +27,12 @@ const server = http.createServer(app);
 // Initialize Socket.IO
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://localhost:3000', 'http://localhost:5174'],
+    origin: [
+      'http://localhost:5173', 
+      'http://localhost:3000', 
+      'http://localhost:5174',
+      'https://ai-powered-job-resume-platform-resu.vercel.app' 
+    ],
     credentials: true,
     methods: ['GET', 'POST']
   }
