@@ -7,6 +7,7 @@ const Register = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false); // 🔥 Naya State
   const [role, setRole] = useState('candidate');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -24,12 +25,10 @@ const Register = () => {
       navigate('/');
     } else {
       setError(result.error || 'Registration failed');
-      // ✅ Error stays visible
     }
     setLoading(false);
   };
 
-  // ✅ Clear error when user types
   const handleNameChange = (e) => {
     setName(e.target.value);
     if (error) setError('');
@@ -83,14 +82,34 @@ const Register = () => {
           
           <div className="form-group">
             <label>Password</label>
-            <input
-              type="password"
-              placeholder="Min 6 characters"
-              value={password}
-              onChange={handlePasswordChange}
-              required
-              minLength={6}
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={showPassword ? 'text' : 'password'} // 🔥 Dynamic type
+                placeholder="Min 6 characters"
+                value={password}
+                onChange={handlePasswordChange}
+                required
+                minLength={6}
+                style={{ width: '100%', paddingRight: '40px' }} // Icon ke liye jagah
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: '16px',
+                  padding: '0'
+                }}
+              >
+                {showPassword ? '🙈' : '👁️'}
+              </button>
+            </div>
           </div>
           
           <div className="form-group">
