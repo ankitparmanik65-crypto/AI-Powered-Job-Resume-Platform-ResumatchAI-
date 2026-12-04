@@ -45,7 +45,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors({
-  origin: "https://ai-powered-job-resume-platform-resu.vercel.app/",
+  origin: "https://ai-powered-job-resume-platform-resu.vercel.app",
   credentials: true
 }));
 app.use(helmet({
