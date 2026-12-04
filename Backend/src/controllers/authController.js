@@ -2,10 +2,11 @@ const User = require('../models/User');
 const { generateToken } = require('../utils/jwt');
 
 // Cookie options
+// 🔥 FIX: sameSite ko 'none' kiya aur secure ko true kiya cross-domain ke liye
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: true,        // Render HTTPS par chalta hai, isliye true
+  sameSite: 'none',    // Vercel se Render tak cookie bhejne ke liye 'none' zaroori hai
   maxAge: 7 * 24 * 60 * 60 * 1000
 };
 
@@ -183,10 +184,11 @@ exports.getMe = async (req, res) => {
 // @access  Private
 exports.logout = async (req, res) => {
   try {
+    // 🔥 FIX: Logout me bhi same settings use karein
     res.cookie('token', 'none', {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      secure: true,
+      sameSite: 'none',
       maxAge: 0
     });
     
